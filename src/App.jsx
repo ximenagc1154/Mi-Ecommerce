@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import TarjetaProducto from "./components/ProductCard"
 import SearchBar from "./components/SearchBar"
 import CategoryFilter from "./components/CategoryFilter"
+import OrderFilter from "./components/OrderFilter"
 
 function App() {
   const [productos, setProductos] = useState([])
@@ -14,16 +15,17 @@ function App() {
 
   const [soloConDescuento, setSoloConDescuento] = useState(false)
   const [busqueda, setBusqueda] = useState("")
+  const [orden, setOrden] = useState("relevante")
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products?limit=80")
+    fetch("https://dummyjson.com/products")
       .then(res => res.json())
       .then(data => {
         setTimeout(() => {
           setProductos(data.products)
           setProductosFiltrados(data.products)
           setCargando(false)
-        }, 1000)
+        }, 2000)
       })
       .catch(() => {
         setError("Hubo un error cargando los productos")
@@ -59,8 +61,20 @@ function App() {
       )
     }
 
+    if (orden === "precio-asc") {
+      resultado = [...resultado].sort((a, b) => a.price - b.price)
+    }
+
+    if (orden === "precio-desc") {
+      resultado = [...resultado].sort((a, b) => b.price - a.price)
+    }
+
+    if (orden === "relevante") {
+      resultado = [...resultado].sort((a, b) => b.rating - a.rating)
+    }
+
     setProductosFiltrados(resultado)
-  }, [productos, categoriaSeleccionada, soloConDescuento, busqueda])
+  }, [productos, categoriaSeleccionada, soloConDescuento, busqueda, orden])
 
   if (cargando) {
     return (
@@ -80,6 +94,7 @@ function App() {
       </header>
 
       <SearchBar setBusqueda={setBusqueda} />
+      <OrderFilter setOrden={setOrden} />
 
       <div className="contenido">
         <aside className="sidebar">
