@@ -16,13 +16,27 @@ body {
   color: #6c63ff;
 }
 
+.barra-superior {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px;
+  flex-wrap: wrap;
+}
+
 .buscador {
-  display: block;
-  margin: 20px auto;
   padding: 10px;
-  width: 300px;
+  width: 240px;
   border: 1px solid #ccc;
   border-radius: 5px;
+}
+
+.ordenar {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
 }
 
 .contenido {
@@ -40,6 +54,31 @@ body {
   margin-bottom: 20px;
 }
 
+.contenedor-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contenedor-categorias button {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.contenedor-categorias button:hover {
+  background: #eee;
+}
+
+.contenedor-categorias .activo {
+  background: #6c63ff;
+  color: black;
+  border: none;
+}
+
 .productos {
   flex: 1;
   padding: 20px;
@@ -51,15 +90,16 @@ body {
 
 .contenedor-productos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
 }
 
 .tarjeta-producto {
   background: white;
   padding: 15px;
-  border-radius: 8px;
-  transition: transform 0.2s;
+  border-radius: 10px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
 .tarjeta-producto:hover {
@@ -105,31 +145,6 @@ body {
   margin-top: 5px;
 }
 
-.contenedor-categorias {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.contenedor-categorias button {
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  background: white;
-  cursor: pointer;
-  border-radius: 20px;
-  transition: all 0.2s;
-}
-
-.contenedor-categorias button:hover {
-  background: #eee;
-}
-
-.contenedor-categorias .activo {
-  background: black;
-  color: white;
-  border: none;
-}
-
 .pantalla-carga {
   height: 100vh;
   display: flex;
@@ -137,7 +152,6 @@ body {
   justify-content: center;
   align-items: center;
   gap: 15px;
-  background: #e8e7fc;
 }
 
 .spinner {
@@ -155,6 +169,5 @@ body {
 }
 
 .pantalla-carga p {
-  font-size: 16px;
   color: #555;
 }
